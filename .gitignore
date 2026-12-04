@@ -1,0 +1,11 @@
+node_modules/
+videos/*/build/
+videos/*/out/frames_*/
+videos/*/out/stills/
+videos/*/qa/frames.csv
+videos/*/qa/audio.wav
+__pycache__/
+*.pyc
+.DS_Store
+videos/*/audio/*.wav
+videos/*/voice/*.wav

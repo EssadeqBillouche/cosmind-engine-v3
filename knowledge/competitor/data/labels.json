@@ -1,0 +1,296 @@
+{
+ "sf_1": {
+  "samples": 21,
+  "pct_with_text": 57,
+  "follow_first_s": 30.0,
+  "share_first_s": null,
+  "numeric_labels": 4,
+  "examples": [
+   "HOTTER",
+   "OURSUN",
+   "BLUESUN",
+   "9x",
+   "9\u00d7 ENERGY",
+   "TRAPS HEAT",
+   "UV",
+   "DNA",
+   "SUNBURN",
+   "OXYGEN",
+   "\u00d730",
+   "00:47",
+   ">>>",
+   "OCEANSBOIL"
+  ]
+ },
+ "sf_10": {
+  "samples": 21,
+  "pct_with_text": 29,
+  "follow_first_s": 27.0,
+  "share_first_s": null,
+  "numeric_labels": 0,
+  "examples": [
+   "BLACKHOLES",
+   "MAGNETAR",
+   "MAGNETARS",
+   "GREATATTRACTOR",
+   "MORESTABLESTATE",
+   "MORE STABLE STATE",
+   "FALSEVACUUM",
+   "A.MILLISECOND"
+  ]
+ },
+ "sf_11": {
+  "samples": 15,
+  "pct_with_text": 40,
+  "follow_first_s": 27.0,
+  "share_first_s": null,
+  "numeric_labels": 3,
+  "examples": [
+   "YEAR",
+   "2026",
+   "YEARS",
+   "4,699",
+   "200\u00d7WIDER",
+   "ROCHELIMIT"
+  ]
+ },
+ "sf_12": {
+  "samples": 19,
+  "pct_with_text": 79,
+  "follow_first_s": null,
+  "share_first_s": null,
+  "numeric_labels": 15,
+  "examples": [
+   "EARTHLOSESITS ORBIT?",
+   "67.000 MPH",
+   "DAY1",
+   "DAY 1",
+   "DAY 7",
+   "DAY7",
+   "DAY 21",
+   "DAY35",
+   "137\u00b0F",
+   "DAY 54",
+   "DAY65",
+   "65DAYS",
+   "O MPH"
+  ]
+ },
+ "sf_13": {
+  "samples": 20,
+  "pct_with_text": 65,
+  "follow_first_s": null,
+  "share_first_s": null,
+  "numeric_labels": 1,
+  "examples": [
+   "SUSPICIOUSLYPERFECT",
+   "FOR L",
+   "TOO COLD",
+   "MAGNETIC FIELD",
+   "23.40",
+   "MOON",
+   "JUPITER",
+   "ASTEROIDS",
+   "NO MAGNETIC FIELD",
+   "NO MOON",
+   "VENUS",
+   "RARE EARTH HYPOTHESIS",
+   "RARE EARTHHYPOTHESIS",
+   "JUSTLUCK?"
+  ]
+ },
+ "sf_2": {
+  "samples": 21,
+  "pct_with_text": 57,
+  "follow_first_s": 39.0,
+  "share_first_s": null,
+  "numeric_labels": 6,
+  "examples": [
+   "SPEED OFLIGHT",
+   "99%",
+   "99.999999",
+   "ATLANTIC OCEAN",
+   "11MILLIGRAMS",
+   "100 TIMES",
+   "1.7 MEGATONS",
+   "FLOODED",
+   "A FEW WEEKS",
+   "A COUPLE OF MONTHS"
+  ]
+ },
+ "sf_3": {
+  "samples": 21,
+  "pct_with_text": 71,
+  "follow_first_s": 27.0,
+  "share_first_s": null,
+  "numeric_labels": 15,
+  "examples": [
+   "MOULD",
+   "BROWN PUDDLE",
+   "EVERY SINGLE ATOM",
+   "STILLINSIDE",
+   "NEVER STOP MOVING",
+   "ONLY SO MANY WAYS",
+   "EVERY ARRANG",
+   "THE ORIGINAL APPLE",
+   "HENRI POINCARE",
+   "WAIT LONG ENOUGH",
+   "RETURN",
+   "100000000000000",
+   "ONEZERO FOR EVERY ATOM",
+   "00000000000000L"
+  ]
+ },
+ "sf_4": {
+  "samples": 21,
+  "pct_with_text": 57,
+  "follow_first_s": 30.0,
+  "share_first_s": null,
+  "numeric_labels": 7,
+  "examples": [
+   "APRIL13",
+   "YEAR2029",
+   "ASTEROID",
+   "APOPHIS",
+   "32,000KM",
+   "MILLIONS",
+   "IMPACT",
+   "TRAJECTORY",
+   "2029",
+   "ENTIRE REGION"
+  ]
+ },
+ "sf_5": {
+  "samples": 21,
+  "pct_with_text": 62,
+  "follow_first_s": 33.0,
+  "share_first_s": null,
+  "numeric_labels": 1,
+  "examples": [
+   "NOT FROM EARTH",
+   "BILLIONS",
+   "FOOD",
+   "SUN",
+   "ANOTHER PLANET",
+   "PANSPI",
+   "MARS",
+   "3YEARS",
+   "RNA",
+   "FRANCIS CRICK",
+   "PLANTED",
+   "INGREDIENTSOF LIFE"
+  ]
+ },
+ "sf_6": {
+  "samples": 21,
+  "pct_with_text": 52,
+  "follow_first_s": 33.0,
+  "share_first_s": null,
+  "numeric_labels": 10,
+  "examples": [
+   "AIR",
+   "NO AIR",
+   "BOILING",
+   "-100\u00b0\u2103",
+   "1.0atm",
+   "50\u00b0\u2103",
+   "0.0atm",
+   "AIRPRESSURE",
+   "BODYTEMPERATUF",
+   "SKIN",
+   "VAPOR",
+   "LUNGS",
+   "OXYGEN",
+   "10"
+  ]
+ },
+ "sf_7": {
+  "samples": 21,
+  "pct_with_text": 43,
+  "follow_first_s": 24.0,
+  "share_first_s": null,
+  "numeric_labels": 2,
+  "examples": [
+   "ENTIRE MONTH",
+   "8MIN",
+   "24 HOURS",
+   "FOOD CHAINS",
+   "ONE WEEK",
+   "CONTINENTS",
+   "TWO WEEKS",
+   "ELECTRICITY"
+  ]
+ },
+ "sf_8": {
+  "samples": 22,
+  "pct_with_text": 27,
+  "follow_first_s": 39.0,
+  "share_first_s": null,
+  "numeric_labels": 0,
+  "examples": [
+   "ALIENS",
+   "MILLIONS OFYEARS",
+   "HUMANS",
+   "ACCIDENT",
+   "NO EVIDENCE"
+  ]
+ },
+ "sf_9": {
+  "samples": 21,
+  "pct_with_text": 38,
+  "follow_first_s": null,
+  "share_first_s": 57.0,
+  "numeric_labels": 1,
+  "examples": [
+   "GOLF BALL",
+   "0:02",
+   "TINY",
+   "CRUST",
+   "TRAPPED",
+   "CORE",
+   "MASS"
+  ]
+ },
+ "sf_hd": {
+  "samples": 21,
+  "pct_with_text": 29,
+  "follow_first_s": 30.0,
+  "share_first_s": null,
+  "numeric_labels": 2,
+  "examples": [
+   "YEAR",
+   "2026",
+   "+TINCH / YEAR",
+   "200\u00d7 WIDER",
+   "TIDES"
+  ]
+ },
+ "sf_hd_1": {
+  "samples": 21,
+  "pct_with_text": 29,
+  "follow_first_s": null,
+  "share_first_s": null,
+  "numeric_labels": 0,
+  "examples": [
+   "MICROSCOPIC",
+   "THEGREAT FILTER",
+   "BILLIONSOFYEARS",
+   "BILLIONS OF YEARS",
+   "INDEPENDENTLY",
+   "THE GREAT FILTER"
+  ]
+ },
+ "sf_hd_2": {
+  "samples": 10,
+  "pct_with_text": 50,
+  "follow_first_s": 18.0,
+  "share_first_s": null,
+  "numeric_labels": 2,
+  "examples": [
+   "OUR SUN",
+   "BLUE SUN",
+   "\u00d730",
+   "OCEANSBOIL"
+  ]
+ }
+}

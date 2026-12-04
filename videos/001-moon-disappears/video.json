@@ -1,0 +1,16 @@
+{
+ "id": "001-moon-disappears",
+ "title": "What would happen if the Moon suddenly disappeared?",
+ "engine": "3.0.1",
+ "created": "2026-12-04",
+ "purpose": "engine v3 parity test against the competitor baseline",
+ "voice": "waiting for the ElevenLabs read (python3 tools/voice.py align videos/001-moon-disappears --wav <file>)",
+ "phases": {"00-idea": "approved", "01-script": "draft", "02-shots": "draft", "03-preview": "awaiting-approval", "04-voice": "todo", "05-final": "todo", "06-publish": "todo", "07-retro": "todo"},
+ "science": {
+  "light_travel": "Earth–Moon distance ~384,400 km / c ≈ 1.28 s",
+  "tides": "Solar tide (S2) ≈ 46 % of the lunar tide (M2); without the Moon, tides shrink to under half of today's typical range (≈ a third of spring-tide range). Script says \"less than half\"",
+  "coral": "Mass spawning on the Great Barrier Reef is cued by moonlight phase (e.g. Kaniewska et al. 2015)",
+  "tilt": "Hedged: without the Moon, obliquity could vary far more over long timescales (Laskar et al. 1993); later work (Lissauer et al. 2012) suggests the change would be slower and smaller",
+  "spin": "Tidal braking lengthens the day by ~2.3 ms per century (observed net ~1.7 ms/century after other effects)"
+ }
+}

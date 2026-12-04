@@ -1,0 +1,393 @@
+{
+ "source": "competitor teardown (sf_* videos), measured with tools/teardown",
+ "videos": [
+  "sf_1",
+  "sf_10",
+  "sf_11",
+  "sf_12",
+  "sf_13",
+  "sf_2",
+  "sf_3",
+  "sf_4",
+  "sf_5",
+  "sf_6",
+  "sf_7",
+  "sf_8",
+  "sf_9",
+  "sf_hd",
+  "sf_hd_1",
+  "sf_hd_2"
+ ],
+ "groups": {
+  "picture": {
+   "dur": {
+    "median": 61.115,
+    "p10": 49.085,
+    "p90": 62.6,
+    "min": 29.47,
+    "max": 63.47,
+    "n": 16
+   },
+   "y_mean": {
+    "median": 35.75,
+    "p10": 25.1,
+    "p90": 62.35,
+    "min": 20.6,
+    "max": 72.2,
+    "n": 16
+   },
+   "y_std": {
+    "median": 40.65,
+    "p10": 31.55,
+    "p90": 49.35,
+    "min": 31.1,
+    "max": 57.5,
+    "n": 16
+   },
+   "below16": {
+    "median": 38.15,
+    "p10": 16.75,
+    "p90": 77.0,
+    "min": 7.7,
+    "max": 83.4,
+    "n": 16
+   },
+   "above235": {
+    "median": 0.58,
+    "p10": 0.39,
+    "p90": 1.765,
+    "min": 0.39,
+    "max": 2.2,
+    "n": 16
+   },
+   "centre_edge": {
+    "median": 2.655,
+    "p10": 1.71,
+    "p90": 5.32,
+    "min": 1.33,
+    "max": 6.63,
+    "n": 16
+   },
+   "sat": {
+    "median": 183.2,
+    "p10": 142.4,
+    "p90": 219.7,
+    "min": 117.9,
+    "max": 237.3,
+    "n": 16
+   },
+   "colorful": {
+    "median": 30.15,
+    "p10": 17.9,
+    "p90": 49.15,
+    "min": 15.6,
+    "max": 52.7,
+    "n": 16
+   },
+   "sat_px": {
+    "median": 94.5,
+    "p10": 86.35,
+    "p90": 96.55,
+    "min": 82.2,
+    "max": 98.3,
+    "n": 16
+   },
+   "blue_share": {
+    "median": 90.6,
+    "p10": 71.05,
+    "p90": 96.65,
+    "min": 49.6,
+    "max": 97.9,
+    "n": 16
+   },
+   "warm_share": {
+    "median": 6.1,
+    "p10": 1.1,
+    "p90": 19.55,
+    "min": 0.5,
+    "max": 28.1,
+    "n": 16
+   },
+   "lap_var": {
+    "median": 197.0,
+    "p10": 173.05,
+    "p90": 283.45,
+    "min": 165.4,
+    "max": 1014.0,
+    "n": 16
+   },
+   "edge_density": {
+    "median": 2.175,
+    "p10": 1.53,
+    "p90": 3.855,
+    "min": 1.47,
+    "max": 5.36,
+    "n": 16
+   },
+   "noise": {
+    "median": 0.0,
+    "p10": 0.0,
+    "p90": 0.075,
+    "min": 0.0,
+    "max": 0.09,
+    "n": 16
+   }
+  },
+  "motion": {
+   "transitions_per_min": {
+    "median": 9.3,
+    "p10": 2.45,
+    "p90": 16.4,
+    "min": 1.0,
+    "max": 19.9,
+    "n": 16
+   },
+   "median_shot_s": {
+    "median": 3.91,
+    "p10": 2.305,
+    "p90": 12.79,
+    "min": 1.85,
+    "max": 29.62,
+    "n": 16
+   },
+   "transition_len_s": {
+    "median": 0.125,
+    "p10": 0.03,
+    "p90": 0.23,
+    "min": 0.03,
+    "max": 0.23,
+    "n": 16
+   },
+   "first_transition_s": {
+    "median": 1.885,
+    "p10": 0.135,
+    "p90": 13.53,
+    "min": 0.03,
+    "max": 25.7,
+    "n": 16
+   },
+   "cam_static_pct": {
+    "median": 62.65,
+    "p10": 45.3,
+    "p90": 83.4,
+    "min": 37.3,
+    "max": 86.0,
+    "n": 16
+   },
+   "cam_speed_p90": {
+    "median": 0.0708,
+    "p10": 0.028,
+    "p90": 0.161,
+    "min": 0.0236,
+    "max": 0.2019,
+    "n": 16
+   },
+   "zoom_frames_pct": {
+    "median": 13.75,
+    "p10": 4.85,
+    "p90": 24.55,
+    "min": 3.4,
+    "max": 28.2,
+    "n": 16
+   },
+   "pan_frames_pct": {
+    "median": 23.8,
+    "p10": 7.55,
+    "p90": 37.3,
+    "min": 7.3,
+    "max": 41.9,
+    "n": 16
+   },
+   "moving_px": {
+    "median": 9.4,
+    "p10": 3.9,
+    "p90": 15.75,
+    "min": 2.9,
+    "max": 16.6,
+    "n": 16
+   },
+   "mad": {
+    "median": 1.345,
+    "p10": 0.7,
+    "p90": 2.12,
+    "min": 0.52,
+    "max": 2.29,
+    "n": 16
+   }
+  },
+  "looks": {
+   "look_changes_per_min": {
+    "median": 14.7,
+    "p10": 7.35,
+    "p90": 27.95,
+    "min": 2.9,
+    "max": 32.8,
+    "n": 16
+   },
+   "mean_look_s": {
+    "median": 3.84,
+    "p10": 2.08,
+    "p90": 7.44,
+    "min": 1.77,
+    "max": 15.67,
+    "n": 16
+   },
+   "longest_look_s": {
+    "median": 14.05,
+    "p10": 8.85,
+    "p90": 34.75,
+    "min": 7.2,
+    "max": 42.0,
+    "n": 16
+   },
+   "first_change_s": {
+    "median": 1.4,
+    "p10": 1.0,
+    "p90": 5.85,
+    "min": 1.0,
+    "max": 16.0,
+    "n": 16
+   }
+  },
+  "sound": {
+   "lufs": {
+    "median": -14.35,
+    "p10": -20.35,
+    "p90": -14.15,
+    "min": -20.4,
+    "max": -13.9,
+    "n": 16
+   },
+   "lra": {
+    "median": 2.45,
+    "p10": 1.85,
+    "p90": 3.0,
+    "min": 1.6,
+    "max": 3.2,
+    "n": 16
+   },
+   "true_peak": {
+    "median": -0.7,
+    "p10": -6.35,
+    "p90": 0.3,
+    "min": -7.1,
+    "max": 0.9,
+    "n": 16
+   },
+   "floor_db_rel": {
+    "median": -13.7,
+    "p10": -14.2,
+    "p90": -12.2,
+    "min": -17.2,
+    "max": -12.0,
+    "n": 16
+   },
+   "near_silence_pct": {
+    "median": 0.0,
+    "p10": 0.0,
+    "p90": 0.3,
+    "min": 0.0,
+    "max": 0.7,
+    "n": 16
+   },
+   "onsets_per_min": {
+    "median": 314.15,
+    "p10": 283.45,
+    "p90": 337.7,
+    "min": 252.4,
+    "max": 348.0,
+    "n": 16
+   },
+   "centroid_hz": {
+    "median": 1794.0,
+    "p10": 1573.5,
+    "p90": 1948.5,
+    "min": 1525.0,
+    "max": 2036.0,
+    "n": 16
+   },
+   "low_share_pct": {
+    "median": 10.065,
+    "p10": 5.72,
+    "p90": 14.87,
+    "min": 5.35,
+    "max": 15.52,
+    "n": 16
+   },
+   "high_share_pct": {
+    "median": 2.66,
+    "p10": 0.52,
+    "p90": 3.2,
+    "min": 0.48,
+    "max": 3.9,
+    "n": 16
+   }
+  },
+  "script": {
+   "words": {
+    "median": 186.0,
+    "p10": 168.5,
+    "p90": 220.5,
+    "min": 101.0,
+    "max": 231.0,
+    "n": 16
+   },
+   "wpm": {
+    "median": 194.5,
+    "p10": 176.0,
+    "p90": 224.5,
+    "min": 170.0,
+    "max": 231.0,
+    "n": 16
+   },
+   "first_word_s": {
+    "median": 0.133,
+    "p10": 0.0,
+    "p90": 0.267,
+    "min": 0.0,
+    "max": 0.267,
+    "n": 16
+   },
+   "numbers": {
+    "median": 4.0,
+    "p10": 1.5,
+    "p90": 10.0,
+    "min": 0.0,
+    "max": 13.0,
+    "n": 16
+   },
+   "questions": {
+    "median": 2.0,
+    "p10": 0.5,
+    "p90": 3.5,
+    "min": 0.0,
+    "max": 6.0,
+    "n": 16
+   },
+   "words_per_sentence": {
+    "median": 14.25,
+    "p10": 10.2,
+    "p90": 24.15,
+    "min": 9.7,
+    "max": 33.6,
+    "n": 16
+   }
+  }
+ },
+ "format": {
+  "follow_line": "By the way, this page is all about space, so if you're not into that, don't follow.",
+  "follow_at_pct": {
+   "median": 46,
+   "note": "median 28 s of ~61 s"
+  },
+  "rehook": "But here's where things get interesting (11/14)",
+  "explain": "Let me explain (7/14)",
+  "closers": {
+   "imagine": 5,
+   "open_fear": 5,
+   "share_tag": 2
+  },
+  "captions": "one word at a time, white Poppins ExtraBold + drop shadow, centred at ~70 % height",
+  "labels": "blue chips with offset shadow, big ticking counters, HUD brackets, + Follow \u2192 \u2713 Following pill"
+ }
+}
