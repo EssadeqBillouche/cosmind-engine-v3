@@ -65,7 +65,7 @@ const RING_FS = /* glsl */`
     float al = dot(p, s); float pe = length(p - al * s);
     float sh = (1.0 - smoothstep(uR * 0.98, uR * 1.04, pe)) * step(al, 0.0);
     float face = abs(dot(normalize(uN), s));
-    vec3 col = mix(vec3(0.86, 0.80, 0.70), vec3(0.85, 0.94, 1.0), uIce) * (0.32 + 0.9 * face) * uGain;
+    vec3 col = mix(vec3(0.95, 0.72, 0.46), vec3(0.85, 0.94, 1.0), uIce) * (0.32 + 0.9 * face) * uGain;
     col *= mix(1.0, 0.1, sh) * (0.8 + 0.4 * vn(r * 90.0 + 11.0));
     gl_FragColor = vec4(col, clamp(d * 0.9 * uOpacity, 0.0, 1.0));
   }`;
@@ -202,7 +202,7 @@ const scenes = {
     const W = world(ctx); W.ru.uOpacity.value = 0.0; scene.add(W.group);
     camera.near = 0.0005; camera.updateProjectionMatrix();
     const R = mulberry32(5), N = 3200;
-    const rocks = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: '#a89c88', flatShading: true, roughness: 0.95 }), N);
+    const rocks = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: '#b08a62', flatShading: true, roughness: 0.95 }), N);
     const m4 = new THREE.Matrix4(), qq = new THREE.Quaternion(), e = new THREE.Euler(), pp = new THREE.Vector3(), ss = new THREE.Vector3();
     for (let i = 0; i < N; i++) {
       const r = 1.85 + R() * 0.42, a = -0.75 + R() * 0.66, sz = 0.0004 + Math.pow(R(), 4) * 0.004;
@@ -254,9 +254,9 @@ const scenes = {
   cold(ctx) {
     const te = ctx.cue('beat', 'eclipse') - ctx.shot.t0;
     return skyShot(ctx, { lat: 35, stars: 600, seed: 23, sun: lt => sunAt(-32 + 14 * ctx.smooth(te, te + 3.6, lt) + lt * 0.5, -23), view: lt => ({ yaw: -20, pitch: 20 + lt * 0.8 }), hills: [
-        { z: -18, y: -0.6, height: 2.6, color: '#6f86ad', seed: 3, trees: 0 },
-        { z: -11, y: -1.4, height: 2.0, color: '#9fb3d1', seed: 5, trees: 14 },
-        { z: -5, y: -2.1, height: 1.4, color: '#c9d7ea', seed: 7, trees: 22 }],
+        { z: -18, y: -0.6, height: 2.6, color: '#3f63a8', seed: 3, trees: 0 },
+        { z: -11, y: -1.4, height: 2.0, color: '#6f93d6', seed: 5, trees: 14 },
+        { z: -5, y: -2.1, height: 1.4, color: '#a9c4f0', seed: 7, trees: 22 }],
       extra(W, scene) {
         const snow = motes({ count: 900, box: [14, 8, 8], color: '#eef6ff', size: 4, rise: -0.6 }); scene.add(snow.object);
         const B = new THREE.Matrix4();
