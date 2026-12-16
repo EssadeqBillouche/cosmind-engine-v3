@@ -1,0 +1,24 @@
+{
+ "id": "002-earth-had-rings",
+ "title": "What would happen if Earth had rings?",
+ "engine": "3.0.1",
+ "created": "2026-12-16",
+ "phases": {
+  "00-idea": "approved",
+  "01-script": "awaiting-approval",
+  "02-shots": "todo",
+  "03-preview": "todo",
+  "04-voice": "todo",
+  "05-final": "todo",
+  "06-publish": "todo",
+  "07-retro": "todo"
+ },
+ "voice": "waiting for the script approval, then the ElevenLabs read",
+ "science": {
+  "ring_altitude": "Saturn's main rings scaled to Earth (1.24-2.27 planet radii) = ~946-5,028 mi up; inside the rock Roche limit (~3.0 R)",
+  "composition": "rock and dust; ice would sublimate at 1 AU",
+  "shadow": "the ring's shadow falls on the winter hemisphere",
+  "real_ring": "Tomkins, Martin & Cawood 2024, EPSL 646: 21 Ordovician craters within 30 deg of the paleo-equator, ~466 Ma; hedged 'some geologists think'",
+  "cold": "Ordovician cooling / Hirnantian glaciation, one of the coldest periods in the last 500 My"
+ }
+}
