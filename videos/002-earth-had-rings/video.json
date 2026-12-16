@@ -6,8 +6,8 @@
  "phases": {
   "00-idea": "approved",
   "01-script": "approved",
-  "02-shots": "awaiting-approval",
-  "03-preview": "todo",
+  "02-shots": "approved",
+  "03-preview": "in-progress",
   "04-voice": "todo",
   "05-final": "todo",
   "06-publish": "todo",
