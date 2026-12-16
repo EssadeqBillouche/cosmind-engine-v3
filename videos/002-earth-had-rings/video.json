@@ -8,12 +8,12 @@
   "01-script": "approved",
   "02-shots": "approved",
   "03-preview": "approved",
-  "04-voice": "waiting-for-read",
+  "04-voice": "in-progress",
   "05-final": "todo",
   "06-publish": "todo",
   "07-retro": "todo"
  },
- "voice": "waiting for the producer ElevenLabs read (phases/01-script.md has the paste-ready text); then: python3 tools/voice.py align videos/002-earth-had-rings --wav <file>",
+ "voice": "read: audio/ElevenLabs_2026-12-16T19_45_59_Cosmind_gen_s50_sim75_v4.mp3 (70.03 s, mono 44.1 kHz, 170 wpm). Pause aligner was off by one pause mid-read; aligned.json rebuilt from faster-whisper small.en word timestamps (197/197 words, numbers mapped).",
  "science": {
   "ring_altitude": "Saturn's main rings scaled to Earth (1.24-2.27 planet radii) = ~946-5,028 mi up; inside the rock Roche limit (~3.0 R)",
   "composition": "rock and dust; ice would sublimate at 1 AU",
