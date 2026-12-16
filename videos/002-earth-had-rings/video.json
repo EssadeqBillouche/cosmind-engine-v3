@@ -9,8 +9,8 @@
   "02-shots": "approved",
   "03-preview": "approved",
   "04-voice": "approved",
-  "05-final": "awaiting-approval",
-  "06-publish": "todo",
+  "05-final": "approved",
+  "06-publish": "in-progress",
   "07-retro": "todo"
  },
  "voice": "v5: producer asked for 64 s: pauses 0.25 s after full stops / 0.14 s commas / 0.10 s mid-phrase (41 cuts, 5.94 s) -> 64.2 s, plus rough-edge fixes (ice sheet, winter Sun time-lapse, ridgelines, illustrative Ordovician map). Earlier: v4 pauses 0.3 s -> 67.6 s; untouched read = audio mp3 / voice/voice-full.wav. read: audio/ElevenLabs_2026-12-16T19_45_59_Cosmind_gen_s50_sim75_v4.mp3 (70.03 s, mono 44.1 kHz, 170 wpm). Pause aligner was off by one pause mid-read; aligned.json rebuilt from faster-whisper small.en word timestamps (197/197 words, numbers mapped).",
