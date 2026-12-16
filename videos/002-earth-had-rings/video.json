@@ -7,13 +7,13 @@
   "00-idea": "approved",
   "01-script": "approved",
   "02-shots": "approved",
-  "03-preview": "awaiting-approval",
-  "04-voice": "todo",
+  "03-preview": "approved",
+  "04-voice": "waiting-for-read",
   "05-final": "todo",
   "06-publish": "todo",
   "07-retro": "todo"
  },
- "voice": "waiting for the script approval, then the ElevenLabs read",
+ "voice": "waiting for the producer ElevenLabs read (phases/01-script.md has the paste-ready text); then: python3 tools/voice.py align videos/002-earth-had-rings --wav <file>",
  "science": {
   "ring_altitude": "Saturn's main rings scaled to Earth (1.24-2.27 planet radii) = ~946-5,028 mi up; inside the rock Roche limit (~3.0 R)",
   "composition": "rock and dust; ice would sublimate at 1 AU",
