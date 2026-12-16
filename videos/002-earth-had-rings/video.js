@@ -2,11 +2,12 @@
 import * as THREE from 'three';
 import { planet } from '@engine/kit/planet.js';
 import { glow, ring, pulse, motes } from '@engine/kit/fx.js';
-import { skyline } from '@engine/kit/world.js';
+import { noise2 } from '@engine/kit/world.js';
 import { easeOut, mulberry32 } from '@engine/runtime/rand.js';
 import earthDay from '@assets/textures/earth_blue_marble_4096.jpg';
 import earthNight from '@assets/textures/earth_city_lights_2048.png';
 import earthClouds from '@assets/textures/earth_clouds_1024.png';
+import earthOld from '@assets/textures/earth_ordovician_illustrative_2048.jpg';
 
 const script = `
 {shot:hook}{title:WHAT IF EARTH HAD RINGS?} What would happen if Earth {shot:rings}{sfx:impact} had rings like Saturn?
@@ -77,16 +78,32 @@ const SHELL_FS = /* glsl */`
   ${NOISE}
   uniform vec3 uSun, uC, uN; uniform float uR, uShadow, uIceCap, uBand, uBandS;
   varying vec3 vW, vO;
+  float h3(vec3 p){ return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+  float vn3(vec3 x){
+    vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(mix(h3(i), h3(i + vec3(1, 0, 0)), f.x), mix(h3(i + vec3(0, 1, 0)), h3(i + vec3(1, 1, 0)), f.x), f.y),
+               mix(mix(h3(i + vec3(0, 0, 1)), h3(i + vec3(1, 0, 1)), f.x), mix(h3(i + vec3(0, 1, 1)), h3(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+  }
+  float fbm3(vec3 p){ float a = 0.5, r = 0.0; for (int k = 0; k < 5; k++) { r += a * vn3(p); p *= 2.07; a *= 0.5; } return r; }
   void main(){
     vec3 s = normalize(uSun); vec3 p = vW - uC; float dl = dot(normalize(p), s);
     vec3 o = normalize(vO); float lat = abs(o.y);
     vec3 c = vec3(0.3, 0.6, 1.0);
     float A = uBand * (1.0 - smoothstep(uBandS - 0.012, uBandS + 0.012, lat)) * 0.13;
-    float lon = atan(o.z, o.x);
-    float nz = 0.6 * vn(lon * 6.0 + 3.0) + 0.4 * vn(lon * 19.0);
-    float nz2 = vn(lon * 23.0 + lat * 41.0);
-    float ia = smoothstep(1.0 - uIceCap - 0.05, 1.0 - uIceCap + 0.05, lat + 0.12 * (nz - 0.5) + 0.06 * (nz2 - 0.5)) * step(0.001, uIceCap);
-    c = mix(c, vec3(0.92, 0.97, 1.0) * (0.07 + 1.15 * max(dl, 0.0)) * (0.78 + 0.22 * vn(lon * 40.0 + lat * 30.0)), ia * 0.85); A = A + ia * (1.0 - A);
+    if (uIceCap > 0.001) {
+      float e1 = fbm3(o * 3.0 + 1.7), e2 = fbm3(o * 9.0 + 5.1);
+      float eS = -o.y - (1.0 - uIceCap) + 0.34 * (e1 - 0.5) + 0.12 * (e2 - 0.5);
+      float eN = o.y - (1.0 - uIceCap * 0.35) + 0.14 * (e1 - 0.5) + 0.06 * (e2 - 0.5);
+      float e = max(eS, eN);
+      float ia = smoothstep(-0.008, 0.02, e), inner = smoothstep(0.0, 0.3, e);
+      vec3 ice = mix(vec3(0.55, 0.70, 0.88), vec3(0.88, 0.93, 0.98), 0.25 + 0.75 * inner * fbm3(o * 14.0));
+      ice *= 0.72 + 0.5 * fbm3(vec3(o.x * 46.0, o.y * 9.0, o.z * 46.0));
+      ice = mix(ice, vec3(0.32, 0.52, 0.80), (1.0 - inner) * 0.45 * smoothstep(0.6, 0.66, fbm3(o * 38.0 + 3.0)));
+      vec3 nW = normalize(p), hv = normalize(s + normalize(cameraPosition - vW));
+      vec3 lit = ice * (0.06 + 0.82 * max(dl, 0.0)) + vec3(1.0, 0.97, 0.9) * pow(max(dot(nW, hv), 0.0), 48.0) * 0.12 * inner;
+      float ka = ia * mix(0.55, 0.96, inner);
+      c = mix(c, lit, ka); A = A + ka * (1.0 - A);
+    }
     float py = dot(p, uN), sy = dot(s, uN); float sh = 0.0;
     if (py * sy < 0.0) { float t = -py / sy; sh = min(1.0, ringDens(length(p + s * t) / uR) * 1.4) * uShadow * 0.8 * smoothstep(-0.05, 0.2, dl); }
     c *= 1.0 - sh; A = A + sh * (1.0 - A);
@@ -110,7 +127,7 @@ function world(ctx, { scale = 1, clouds = true, halo = 1, tint = '#ffffff' } = {
   shell.renderOrder = 1; p.globe.add(shell);
   const q = new THREE.Quaternion(), c = new THREE.Vector3(), sv = new THREE.Vector3(), sc = new THREE.Vector3();
   return {
-    group, p, ring: rmesh, ru, su, shell,
+    group, p, ring: rmesh, ru, su, shell, old: A.old,
     /** call after the group is placed: sunLocal is in Earth's frame */
     sync(sunLocal) {
       group.updateMatrixWorld(true); group.matrixWorld.decompose(c, q, sc);
@@ -127,7 +144,8 @@ const base = (ctx, { focus = [0.5, 0.5], fov = 35, stars = 900, seed = 7 } = {})
   const stage = ctx.makeStage(scene, { aspect: ctx.aspect, focus, stars, seed });
   return { scene, camera, stage };
 };
-const tintOld = W => { W.p.u.uTint.value.set('#b9c2cf'); W.p.u.uNightAmt.value = 0; };
+// 466 Ma: illustrative Ordovician map (assets-src/ordovician_map.py), no city lights.
+const tintOld = W => { W.p.u.uDay.value = W.old; W.p.u.uTint.value.set('#f2efe8'); W.p.u.uNightAmt.value = 0; if (W.p.clouds) { W.p.clouds.material = W.p.clouds.material.clone(); W.p.clouds.material.opacity = 0.3; W.p.clouds.material.color.set('#c9d2de'); } };
 
 /** Space view of the ringed Earth: tilt the system, move the camera. */
 function spaceShot(ctx, { focus = [0.5, 0.5], tilt = [0.42, 0, -0.32], sun = sunAt(-55, 12), cam, grow = null, ringO = {}, bloom, extra } = {}) {
@@ -144,11 +162,60 @@ function spaceShot(ctx, { focus = [0.5, 0.5], tilt = [0.42, 0, -0.32], sun = sun
   } };
 }
 
+/** Ground silhouettes: ridged peaks, light falling off below each crest, a thin rim of sky light, spruce silhouettes. */
+const RIDGE_VS = /* glsl */`
+  attribute float aDc; varying float vDc; varying float vX;
+  void main(){ vDc = aDc; vX = position.x; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+const RIDGE_FS = /* glsl */`
+  uniform vec3 uTop, uBot, uRim; uniform float uStreak;
+  varying float vDc; varying float vX;
+  float h1(float n){ return fract(sin(n * 12.9898) * 43758.5453); }
+  float vn(float x){ float i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f); return mix(h1(i), h1(i + 1.0), f); }
+  void main(){
+    vec3 c = mix(uTop, uBot, smoothstep(0.0, 2.4, vDc));
+    float g = 0.6 * vn(vX * 5.0 + vDc * 0.7) + 0.4 * vn(vX * 13.0 + vDc * 1.9 + 4.0);
+    float g2 = vn(vX * 1.3 + vDc * 0.35 + 9.0);
+    c *= 1.0 + uStreak * (0.6 * (g - 0.5) + 0.8 * (g2 - 0.5)) * smoothstep(0.0, 0.25, vDc);
+    c = mix(c, uRim, exp(-vDc / 0.045) * 0.8);
+    gl_FragColor = vec4(c, 1.0);
+  }`;
+const RIDGES = [
+  { z: -18, y: -0.6, height: 2.6, top: '#2a4f96', bot: '#13306a', rim: '#7096dc', seed: 3, trees: 0 },
+  { z: -11, y: -1.4, height: 2.0, top: '#1c3c7d', bot: '#0d2556', rim: '#5079c8', seed: 5, trees: 34 },
+  { z: -5, y: -2.1, height: 1.4, top: '#11295e', bot: '#071a3e', rim: '#3d66b6', seed: 7, trees: 52 }];
+const SPRUCE = (() => {
+  const sh = new THREE.Shape(), pts = [[0, 1], [0.17, 0.62], [0.07, 0.64], [0.25, 0.3], [0.09, 0.32], [0.32, -0.02], [0.05, -0.02], [0.05, -0.14], [-0.05, -0.14], [-0.05, -0.02], [-0.32, -0.02], [-0.09, 0.32], [-0.25, 0.3], [-0.07, 0.64], [-0.17, 0.62]];
+  sh.moveTo(...pts[0]); pts.slice(1).forEach(q => sh.lineTo(...q)); return new THREE.ShapeGeometry(sh);
+})();
+function ridges(layers = RIDGES, width = 40) {
+  const g = new THREE.Group(), steps = 480, x0 = -width / 2, rg = v => 1 - Math.abs(2 * v - 1);
+  for (const L of layers) {
+    const n = noise2(L.seed), R = mulberry32(L.seed * 7), crest = [];
+    const pos = [], dc = [], idx = [];
+    for (let i = 0; i <= steps; i++) {
+      const x = x0 + width * i / steps;
+      const y = L.height * (0.62 * Math.pow(rg(n(x * 0.13, 0.5)), 1.6) + 0.26 * rg(n(x * 0.41, 2.5)) + 0.12 * n(x * 1.7, 4.5)) * 1.25;
+      crest.push(y); pos.push(x, y, 0, x, -12, 0); dc.push(0, y + 12);
+      if (i) { const a = 2 * (i - 1); idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+    }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('aDc', new THREE.Float32BufferAttribute(dc, 1)); geo.setIndex(idx);
+    const mat = new THREE.ShaderMaterial({ vertexShader: RIDGE_VS, fragmentShader: RIDGE_FS, side: THREE.DoubleSide,
+      uniforms: { uTop: { value: new THREE.Color(L.top) }, uBot: { value: new THREE.Color(L.bot) }, uRim: { value: new THREE.Color(L.rim) }, uStreak: { value: L.streak ?? 0.18 } } });
+    const hill = new THREE.Mesh(geo, mat); hill.position.set(0, L.y, L.z); g.add(hill);
+    const tm = new THREE.MeshBasicMaterial({ color: new THREE.Color(L.tree || L.bot), fog: false, side: THREE.DoubleSide });
+    for (let k = 0; k < (L.trees || 0); k++) {
+      const x = x0 + R() * width, i = Math.round((x - x0) / width * steps), y = crest[Math.min(steps, Math.max(0, i))];
+      const tr = new THREE.Mesh(SPRUCE, tm), s = 0.45 + R() * 0.7; tr.scale.set(s * (0.8 + R() * 0.3), s * (1.1 + R() * 0.7), 1); tr.position.set(x, L.y + y - 0.12 - R() * 0.5, L.z + 0.01); g.add(tr);
+    }
+  }
+  return g;
+}
+
 /** Ground view: the ring seen from a latitude, Earth at 100 units radius, skyline silhouettes at the observer. */
 function skyShot(ctx, { lat, view, sun, stars = 1500, seed = 11, fov = 92, hills, extra } = {}) {
   const { scene, camera, stage } = base(ctx, { focus: [0.5, 0.75], stars, seed, fov });
   const W = world(ctx, { scale: 100, clouds: false, halo: 0 }); W.p.halo.visible = false; W.p.globe.visible = false; scene.add(W.group);
-  const anchor = new THREE.Group(); anchor.add(skyline(hills ? { layers: hills } : {})); anchor.matrixAutoUpdate = false; scene.add(anchor);
+  const anchor = new THREE.Group(); anchor.add(ridges(hills || RIDGES)); anchor.matrixAutoUpdate = false; scene.add(anchor);
   const sunGlow = glow({ color: '#fff1d6', size: 60, opacity: 0 }); sunGlow.renderOrder = 1; scene.add(sunGlow);
   const M = new THREE.Matrix4(), up = new THREE.Vector3(), south = new THREE.Vector3(), east = new THREE.Vector3(0, 0, 1), north = new THREE.Vector3(), dir = new THREE.Vector3(), O = new THREE.Vector3(), eye = new THREE.Vector3();
   const x = extra ? extra(W, scene, camera, stage) : null;
@@ -253,10 +320,10 @@ const scenes = {
   },
   cold(ctx) {
     const te = ctx.cue('beat', 'eclipse') - ctx.shot.t0;
-    return skyShot(ctx, { lat: 35, stars: 600, seed: 23, sun: lt => sunAt(-32 + 14 * ctx.smooth(te, te + 3.6, lt) + lt * 0.5, -23), view: lt => ({ yaw: -20, pitch: 20 + lt * 0.8 }), hills: [
-        { z: -18, y: -0.6, height: 2.6, color: '#3f63a8', seed: 3, trees: 0 },
-        { z: -11, y: -1.4, height: 2.0, color: '#6f93d6', seed: 5, trees: 14 },
-        { z: -5, y: -2.1, height: 1.4, color: '#a9c4f0', seed: 7, trees: 22 }],
+    return skyShot(ctx, { lat: 35, stars: 600, seed: 23, sun: lt => sunAt(-42 + lt * 1.2, -9 - 14 * ctx.smooth(te + 0.4, te + 3.4, lt)), view: lt => ({ yaw: 41 - lt * 0.6, pitch: 21 + lt * 0.5 }), hills: [
+        { z: -18, y: -0.6, height: 2.8, top: '#5d7bb8', bot: '#3a5592', rim: '#dfeaff', seed: 3, trees: 0, streak: 0.1 },
+        { z: -11, y: -1.4, height: 1.7, top: '#93addf', bot: '#5a78b8', rim: '#f2f7ff', seed: 5, trees: 26, tree: '#2b4982', streak: 0.1 },
+        { z: -5, y: -2.3, height: 0.9, top: '#c6d7f3', bot: '#86a3d6', rim: '#ffffff', seed: 7, trees: 40, tree: '#223e72', streak: 0.1 }],
       extra(W, scene) {
         const snow = motes({ count: 900, box: [14, 8, 8], color: '#eef6ff', size: 4, rise: -0.6 }); scene.add(snow.object);
         const B = new THREE.Matrix4();
@@ -311,9 +378,9 @@ const scenes = {
       } });
   },
   iceage(ctx) {
-    return spaceShot(ctx, { tilt: [0.5, 0, -0.3], ringO: { uGain: 0.9, uOpacity: 0.8 }, sun: sunAt(-45, -15),
-      cam: (c, lt) => look(c, [0.2, 0.9, 7.8 - lt * 0.35], [0, 0.1, 0]),
-      extra(W) { tintOld(W); return lt => { W.su.uIceCap.value = 0.08 + 0.42 * ctx.smooth(0.2, 3.8, lt); }; } });
+    return spaceShot(ctx, { tilt: [-0.55, 0, -0.3], ringO: { uGain: 0.9, uOpacity: 0.8 }, sun: sunAt(-45, -15),
+      cam: (c, lt) => look(c, [0.2, -0.5, 7.8 - lt * 0.35], [0, -0.15, 0]),
+      extra(W) { tintOld(W); return lt => { W.su.uIceCap.value = 0.08 + 0.24 * ctx.smooth(0.2, 3.8, lt); }; } });
   },
   close(ctx) {
     return skyShot(ctx, { lat: 25, stars: 2000, seed: 33, sun: () => sunAt(118, 5), view: lt => ({ yaw: 30 + lt * 2, pitch: 22 + lt * 2.5 }),
@@ -339,7 +406,7 @@ export default {
   scenes,
   transitionModes: { rings: 'cut', rehook: 'whip', north: 'whip', real: 'whip' },
   async load({ tex }) {
-    const [day, night, clouds] = await Promise.all([tex(earthDay), tex(earthNight), tex(earthClouds)]);
-    return { day, night, clouds };
+    const [day, night, clouds, old] = await Promise.all([tex(earthDay), tex(earthNight), tex(earthClouds), tex(earthOld)]);
+    return { day, night, clouds, old };
   },
 };

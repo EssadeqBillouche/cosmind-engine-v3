@@ -1,13 +1,13 @@
 {
  "file": "out/002-earth-had-rings-preview.mp4",
  "score": {
-  "IN": 36,
+  "IN": 37,
   "NEAR": 3,
-  "OUT": 4
+  "OUT": 3
  },
  "format": {
-  "follow_at_s": 30.67,
-  "follow_at_pct": 45.3698001135108,
+  "follow_at_s": 29.13,
+  "follow_at_pct": 45.397426180481126,
   "follow_line": true,
   "rehook": true,
   "explain": true,
@@ -18,7 +18,7 @@
   {
    "group": "picture",
    "metric": "dur",
-   "ours": 67.6,
+   "ours": 64.167,
    "his_median": 61.115,
    "his_p10": 49.085,
    "his_p90": 62.6,
@@ -27,7 +27,7 @@
   {
    "group": "picture",
    "metric": "y_mean",
-   "ours": 53.218,
+   "ours": 52.263,
    "his_median": 35.75,
    "his_p10": 25.1,
    "his_p90": 62.35,
@@ -36,7 +36,7 @@
   {
    "group": "picture",
    "metric": "y_std",
-   "ours": 46.036,
+   "ours": 45.252,
    "his_median": 40.65,
    "his_p10": 31.55,
    "his_p90": 49.35,
@@ -45,7 +45,7 @@
   {
    "group": "picture",
    "metric": "below16",
-   "ours": 25.264,
+   "ours": 23.906,
    "his_median": 38.15,
    "his_p10": 16.75,
    "his_p90": 77.0,
@@ -54,7 +54,7 @@
   {
    "group": "picture",
    "metric": "above235",
-   "ours": 0.426,
+   "ours": 0.451,
    "his_median": 0.58,
    "his_p10": 0.39,
    "his_p90": 1.765,
@@ -63,7 +63,7 @@
   {
    "group": "picture",
    "metric": "centre_edge",
-   "ours": 2.125,
+   "ours": 1.986,
    "his_median": 2.655,
    "his_p10": 1.71,
    "his_p90": 5.32,
@@ -72,7 +72,7 @@
   {
    "group": "picture",
    "metric": "sat",
-   "ours": 168.447,
+   "ours": 173.196,
    "his_median": 183.2,
    "his_p10": 142.4,
    "his_p90": 219.7,
@@ -81,7 +81,7 @@
   {
    "group": "picture",
    "metric": "colorful",
-   "ours": 41.759,
+   "ours": 43.622,
    "his_median": 30.15,
    "his_p10": 17.9,
    "his_p90": 49.15,
@@ -90,7 +90,7 @@
   {
    "group": "picture",
    "metric": "sat_px",
-   "ours": 86.388,
+   "ours": 87.596,
    "his_median": 94.5,
    "his_p10": 86.35,
    "his_p90": 96.55,
@@ -99,7 +99,7 @@
   {
    "group": "picture",
    "metric": "blue_share",
-   "ours": 89.933,
+   "ours": 90.944,
    "his_median": 90.6,
    "his_p10": 71.05,
    "his_p90": 96.65,
@@ -108,7 +108,7 @@
   {
    "group": "picture",
    "metric": "warm_share",
-   "ours": 8.794,
+   "ours": 8.059,
    "his_median": 6.1,
    "his_p10": 1.1,
    "his_p90": 19.55,
@@ -117,7 +117,7 @@
   {
    "group": "picture",
    "metric": "lap_var",
-   "ours": 120.577,
+   "ours": 129.514,
    "his_median": 197.0,
    "his_p10": 173.05,
    "his_p90": 283.45,
@@ -126,7 +126,7 @@
   {
    "group": "picture",
    "metric": "edge_density",
-   "ours": 3.173,
+   "ours": 3.081,
    "his_median": 2.175,
    "his_p10": 1.53,
    "his_p90": 3.855,
@@ -135,16 +135,16 @@
   {
    "group": "picture",
    "metric": "noise",
-   "ours": 0.013,
+   "ours": 0.088,
    "his_median": 0.0,
    "his_p10": 0.0,
    "his_p90": 0.075,
-   "status": "IN"
+   "status": "NEAR"
   },
   {
    "group": "motion",
    "metric": "transitions_per_min",
-   "ours": 13.314,
+   "ours": 14.026,
    "his_median": 9.3,
    "his_p10": 2.45,
    "his_p90": 16.4,
@@ -153,7 +153,7 @@
   {
    "group": "motion",
    "metric": "median_shot_s",
-   "ours": 4.365,
+   "ours": 4.115,
    "his_median": 3.91,
    "his_p10": 2.305,
    "his_p90": 12.79,
@@ -171,7 +171,7 @@
   {
    "group": "motion",
    "metric": "first_transition_s",
-   "ours": 3.33,
+   "ours": 3.13,
    "his_median": 1.885,
    "his_p10": 0.135,
    "his_p90": 13.53,
@@ -180,7 +180,7 @@
   {
    "group": "motion",
    "metric": "cam_static_pct",
-   "ours": 57.006,
+   "ours": 53.621,
    "his_median": 62.65,
    "his_p10": 45.3,
    "his_p90": 83.4,
@@ -189,7 +189,7 @@
   {
    "group": "motion",
    "metric": "cam_speed_p90",
-   "ours": 0.031,
+   "ours": 0.041,
    "his_median": 0.0708,
    "his_p10": 0.028,
    "his_p90": 0.161,
@@ -198,7 +198,7 @@
   {
    "group": "motion",
    "metric": "zoom_frames_pct",
-   "ours": 3.996,
+   "ours": 4.686,
    "his_median": 13.75,
    "his_p10": 4.85,
    "his_p90": 24.55,
@@ -207,7 +207,7 @@
   {
    "group": "motion",
    "metric": "pan_frames_pct",
-   "ours": 12.848,
+   "ours": 27.103,
    "his_median": 23.8,
    "his_p10": 7.55,
    "his_p90": 37.3,
@@ -216,7 +216,7 @@
   {
    "group": "motion",
    "metric": "moving_px",
-   "ours": 5.063,
+   "ours": 5.526,
    "his_median": 9.4,
    "his_p10": 3.9,
    "his_p90": 15.75,
@@ -225,7 +225,7 @@
   {
    "group": "motion",
    "metric": "mad",
-   "ours": 1.026,
+   "ours": 1.082,
    "his_median": 1.345,
    "his_p10": 0.7,
    "his_p90": 2.12,
@@ -234,7 +234,7 @@
   {
    "group": "looks",
    "metric": "look_changes_per_min",
-   "ours": 11.527,
+   "ours": 14.026,
    "his_median": 14.7,
    "his_p10": 7.35,
    "his_p90": 27.95,
@@ -243,7 +243,7 @@
   {
    "group": "looks",
    "metric": "mean_look_s",
-   "ours": 4.833,
+   "ours": 4.01,
    "his_median": 3.84,
    "his_p10": 2.08,
    "his_p90": 7.44,
@@ -252,7 +252,7 @@
   {
    "group": "looks",
    "metric": "longest_look_s",
-   "ours": 16.8,
+   "ours": 12.0,
    "his_median": 14.05,
    "his_p10": 8.85,
    "his_p90": 34.75,
@@ -261,7 +261,7 @@
   {
    "group": "looks",
    "metric": "first_change_s",
-   "ours": 3.3,
+   "ours": 3.2,
    "his_median": 1.4,
    "his_p10": 1.0,
    "his_p90": 5.85,
@@ -279,7 +279,7 @@
   {
    "group": "sound",
    "metric": "lra",
-   "ours": 2.8,
+   "ours": 2.7,
    "his_median": 2.45,
    "his_p10": 1.85,
    "his_p90": 3.0,
@@ -297,11 +297,11 @@
   {
    "group": "sound",
    "metric": "floor_db_rel",
-   "ours": -17.998,
+   "ours": -16.97,
    "his_median": -13.7,
    "his_p10": -14.2,
    "his_p90": -12.2,
-   "status": "OUT"
+   "status": "NEAR"
   },
   {
    "group": "sound",
@@ -315,25 +315,25 @@
   {
    "group": "sound",
    "metric": "onsets_per_min",
-   "ours": 283.136,
+   "ours": 305.849,
    "his_median": 314.15,
    "his_p10": 283.45,
    "his_p90": 337.7,
-   "status": "NEAR"
+   "status": "IN"
   },
   {
    "group": "sound",
    "metric": "centroid_hz",
-   "ours": 1560.931,
+   "ours": 1593.41,
    "his_median": 1794.0,
    "his_p10": 1573.5,
    "his_p90": 1948.5,
-   "status": "NEAR"
+   "status": "IN"
   },
   {
    "group": "sound",
    "metric": "low_share_pct",
-   "ours": 14.586,
+   "ours": 14.287,
    "his_median": 10.065,
    "his_p10": 5.72,
    "his_p90": 14.87,
@@ -342,7 +342,7 @@
   {
    "group": "sound",
    "metric": "high_share_pct",
-   "ours": 1.373,
+   "ours": 1.368,
    "his_median": 2.66,
    "his_p10": 0.52,
    "his_p90": 3.2,
@@ -360,7 +360,7 @@
   {
    "group": "script",
    "metric": "wpm",
-   "ours": 176.024,
+   "ours": 185.499,
    "his_median": 194.5,
    "his_p10": 176.0,
    "his_p90": 224.5,
@@ -404,20 +404,20 @@
   }
  ],
  "events": [
-  3.33,
-  6.57,
-  13.0,
-  17.0,
-  25.63,
-  30.67,
-  35.4,
-  36.13,
-  37.33,
-  42.2,
-  46.07,
-  51.6,
-  56.4,
-  58.73,
-  63.8
+  3.13,
+  6.27,
+  12.27,
+  16.2,
+  24.4,
+  29.13,
+  33.43,
+  34.17,
+  35.3,
+  39.87,
+  43.47,
+  48.9,
+  53.3,
+  55.57,
+  60.43
  ]
 }
