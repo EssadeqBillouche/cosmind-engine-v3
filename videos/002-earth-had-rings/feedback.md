@@ -12,3 +12,6 @@ Verbatim, newest last.
 - 2026-12-16 (preview v4 next steps): "fix those rough edges and length to 64"
 - 2026-12-16 (Phase 04 preview v5): "approve"
 - 2026-12-16 (Phase 05 final): "approve"
+- 2026-12-17 (frame review: cinematographer + competitive-analyst): "fix it"
+- 2026-12-17 (final v2 render): "yes runder final if there is no other fixes or improvment"
+- 2026-12-17 (Phase 05 final v2): "approved"

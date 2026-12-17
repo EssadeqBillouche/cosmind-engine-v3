@@ -34,6 +34,8 @@ async function boot() {
   const overlay = createOverlay(root, { width: W, height: H });
   const TR = video.transition ?? 0.14;
   const modeOf = i => (video.transitionModes?.[shots[i].name]) ?? (i % 3 === 2 ? 'whip' : 'dissolve');
+  // per-boundary length: video.transitionLen[name], else 0.5 s for 'rise', else the default
+  const lenOf = i => video.transitionLen?.[shots[i].name] ?? (modeOf(i) === 'rise' ? 0.5 : TR);
   const update = (s, t) => s.update && s.update(t - s.t0, t);
 
   function render(t) {
@@ -41,14 +43,14 @@ async function boot() {
     const i = shots.findIndex(s => t >= s.t0 && t < s.t1);
     const cur = shots[i < 0 ? shots.length - 1 : i];
     const idx = shots.indexOf(cur);
-    // transitions straddle each boundary: [b - TR/2, b + TR/2]
+    // transitions straddle each boundary: [b - len/2, b + len/2]
     let a = cur, b = null, mix = 0, mode = 'dissolve';
-    if (idx > 0 && t < cur.t0 + TR / 2) { a = shots[idx - 1]; b = cur; mix = (t - (cur.t0 - TR / 2)) / TR; mode = modeOf(idx); }
-    else if (idx < shots.length - 1 && t > cur.t1 - TR / 2) { b = shots[idx + 1]; mix = (t - (cur.t1 - TR / 2)) / TR; mode = modeOf(idx + 1); }
+    if (idx > 0 && t < cur.t0 + lenOf(idx) / 2) { const L = lenOf(idx); a = shots[idx - 1]; b = cur; mix = (t - (cur.t0 - L / 2)) / L; mode = modeOf(idx); }
+    else if (idx < shots.length - 1 && t > cur.t1 - lenOf(idx + 1) / 2) { const L = lenOf(idx + 1); b = shots[idx + 1]; mix = (t - (cur.t1 - L / 2)) / L; mode = modeOf(idx + 1); }
     if (b && mode === 'cut') { a = mix >= 0.5 ? b : a; b = null; }
     update(a, t); if (b) update(b, t);
     R.draw(a, b, clamp(mix), mode);
-    overlay.update(t, tl, video);
+    overlay.update(t, tl, video, { capLuma: R.bandLuma() });
   }
   await document.fonts.ready;
   render(0);

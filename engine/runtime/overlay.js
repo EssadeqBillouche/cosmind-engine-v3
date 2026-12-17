@@ -4,6 +4,7 @@
 //   title    blue chip with an offset shadow near the top (the question / topic of the video)
 //   chip     smaller blue label chips: {chip:TEXT} or {chip:TEXT@x,y} (x,y in % of the frame), {chip:-} hides
 //   counter  big ticking numbers with a small label: {counter:id} using video.counters[id]
+//   scrim    soft navy backing behind the caption, only when the picture under it is bright (capLuma from the stage)
 //   follow   "+ Follow" pill that gets tapped and turns into "✓ Following"; share: "Share" pill
 import { clamp, easeOut, smooth } from './rand.js';
 
@@ -11,8 +12,10 @@ const CSS = `
   #ov { position:absolute; inset:0; pointer-events:none; font-family:'Poppins', sans-serif; color:#fff; overflow:hidden; }
   #ov .cap { position:absolute; left:0; right:0; top:70%; transform-origin:50% 50%; text-align:center; font-weight:800; font-size:var(--cap);
     letter-spacing:0.005em; line-height:1; text-shadow:0 0.06em 0.18em rgba(0,0,0,.62), 0 0 0.04em rgba(0,0,0,.9); white-space:nowrap; }
+  #ov .scrim { position:absolute; left:8%; right:8%; top:calc(70% + var(--cap) * 0.5); height:calc(var(--cap) * 2.3); transform:translateY(-50%); border-radius:50%;
+    background:radial-gradient(closest-side, rgba(4,10,34,.62), rgba(4,10,34,.38) 55%, rgba(4,10,34,0)); }
   #ov .chip { position:absolute; transform:translate(-50%,-50%); background:#2d6cdf; color:#fff; font-weight:800; text-transform:uppercase;
-    font-size:var(--chip); padding:0.28em 0.62em 0.24em; border-radius:0.28em; letter-spacing:0.02em; white-space:nowrap;
+    font-size:var(--chip); padding:0.28em 0.62em 0.24em; border-radius:0.28em; letter-spacing:0.02em; word-spacing:0.14em; white-space:nowrap;
     box-shadow:0.14em 0.16em 0 rgba(3,8,30,.85); }
   #ov .chip.title { font-size:var(--title); }
   #ov .counter { position:absolute; transform:translate(-50%,-50%); text-align:center; font-weight:800; text-shadow:0 0.05em 0.2em rgba(0,0,0,.6); }
@@ -30,15 +33,16 @@ export function createOverlay(root, { width, height }) {
   ov.style.setProperty('--cap', `${78 * k}px`); ov.style.setProperty('--chip', `${34 * k}px`); ov.style.setProperty('--title', `${44 * k}px`);
   ov.style.setProperty('--num', `${118 * k}px`); ov.style.setProperty('--pill', `${40 * k}px`);
   const el = (cls, html = '') => { const e = document.createElement('div'); e.className = cls; e.innerHTML = html; ov.appendChild(e); return e; };
-  const cap = el('cap'); const pool = new Map();
+  const scrim = el('scrim'); const cap = el('cap'); const pool = new Map();
   const get = (key, cls) => { if (!pool.has(key)) pool.set(key, el(cls)); return pool.get(key); };
   return {
-    update(t, tl, video) {
+    update(t, tl, video, { capLuma = 0 } = {}) {
       // --- caption: the word being spoken (held through short gaps, hidden in long pauses)
       let w = null;
       for (const x of tl.words) { if (x.t0 <= t + 1e-6) w = x; else break; }
       const showCap = w && t < Math.max(w.t1 + 0.35, w.t0 + 0.2) && !(video.captionsOff && video.captionsOff(t));
       cap.style.display = showCap ? '' : 'none';
+      scrim.style.opacity = String(showCap ? smooth(0.36, 0.6, capLuma) : 0);
       if (showCap) {
         cap.textContent = w.text.replace(/[{}]/g, '');
         const p = easeOut((t - w.t0) / 0.09);

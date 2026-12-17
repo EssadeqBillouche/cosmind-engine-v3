@@ -1,7 +1,7 @@
 {
  "id": "002-earth-had-rings",
  "title": "What would happen if Earth had rings?",
- "engine": "3.0.1",
+ "engine": "3.1.0",
  "created": "2026-12-16",
  "phases": {
   "00-idea": "approved",
@@ -20,5 +20,6 @@
   "shadow": "the ring's shadow falls on the winter hemisphere",
   "real_ring": "Tomkins, Martin & Cawood 2024, EPSL 646: 21 Ordovician craters within 30 deg of the paleo-equator, ~466 Ma; hedged 'some geologists think'",
   "cold": "Ordovician cooling / Hirnantian glaciation, one of the coldest periods in the last 500 My"
- }
+ },
+ "final": "v2 (2026-12-17): frame-review fixes (qa/frame-review.md), engine 3.1.0; parity 38 IN / 3 NEAR / 2 OUT. v1 kept as out/previews/final-v1.mp4."
 }

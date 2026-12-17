@@ -62,12 +62,29 @@ export function makeStage(scene, { aspect = 9 / 16, stars = 900, seed = 7, focus
 
 const BLEND_FS = /* glsl */`
   uniform sampler2D tA, tB; uniform float uMix, uMode; varying vec2 vUv;
+  float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
   void main(){
-    vec4 a = texture2D(tA, vUv);
-    vec2 uvB = vUv;
-    if (uMode > 0.5) { float z = mix(1.18, 1.0, uMix); uvB = (vUv - 0.5) / z + 0.5; }   // whip-zoom in
+    float m = uMix;
+    vec2 uvA = vUv, uvB = vUv;
+    if (uMode > 1.5) {
+      // rise: the outgoing view pushes in, the incoming one settles from a push-in, through a streaming veil of haze
+      float e = smoothstep(0.0, 1.0, m);
+      uvA = (vUv - 0.5) / mix(1.0, 1.7, e) + 0.5; uvB = (vUv - 0.5) / mix(1.45, 1.0, e) + 0.5;
+      vec4 a = texture2D(tA, uvA), b = texture2D(tB, uvB);
+      vec3 c = mix(a.rgb, b.rgb, smoothstep(0.35, 0.65, m)).rgb;
+      vec2 q = (vUv - 0.5) * vec2(0.5625, 1.0);
+      float cl = vn(q * 5.0 + vec2(0.0, m * 3.0)) * 0.6 + vn(q * 13.0 + vec2(2.0, m * 6.0)) * 0.4;
+      float veil = sin(3.14159 * m); veil = veil * veil * (0.55 + 0.45 * cl);
+      c = mix(c, vec3(0.58, 0.70, 0.90), 0.62 * veil);
+      gl_FragColor = vec4(c, 1.0);
+      return;
+    }
+    if (uMode > 0.5) { float z = mix(1.18, 1.0, m); uvB = (vUv - 0.5) / z + 0.5; }   // whip-zoom in
+    vec4 a = texture2D(tA, uvA);
     vec4 b = texture2D(tB, uvB);
-    gl_FragColor = mix(a, b, smoothstep(0.0, 1.0, uMix));
+    gl_FragColor = mix(a, b, smoothstep(0.0, 1.0, m));
   }`;
 
 export function createRenderer({ width, height, canvas }) {
@@ -94,14 +111,26 @@ export function createRenderer({ width, height, canvas }) {
     chain.c.renderToScreen = toScreen; chain.c.render();
     return chain.c.readBuffer.texture;
   };
+  let probe = null;
   return {
     renderer,
-    /** Render one shot, or a blend of two (mix 0→1 from a to b). mode: 'dissolve' | 'whip'. */
+    /** Mean luma (0..1) of the frame just drawn in a horizontal band [y0, y1] (fractions from the top), x 20–80 %.
+     *  One readPixels per frame (each read stalls the GPU), sampled every 4th pixel. */
+    bandLuma(y0 = 0.64, y1 = 0.76) {
+      renderer.setRenderTarget(null); const gl = renderer.getContext();
+      const x = Math.round(width * 0.2), w = Math.round(width * 0.6), y = Math.round(height * (1 - y1)), h = Math.max(1, Math.round(height * (y1 - y0)));
+      if (!probe || probe.length !== w * h * 4) probe = new Uint8Array(w * h * 4);
+      gl.readPixels(x, y, w, h, gl.RGBA, gl.UNSIGNED_BYTE, probe);
+      let sum = 0, n = 0;
+      for (let i = 0; i < w * h; i += 4) { sum += 0.299 * probe[i * 4] + 0.587 * probe[i * 4 + 1] + 0.114 * probe[i * 4 + 2]; n++; }
+      return sum / n / 255;
+    },
+    /** Render one shot, or a blend of two (mix 0→1 from a to b). mode: 'dissolve' | 'whip' | 'rise' (ground↔space). */
     draw(a, b = null, mix = 0, mode = 'dissolve') {
       if (!b || mix <= 0) { run(A, a, true); return; }
       if (mix >= 1) { run(A, b, true); return; }
       blendMat.uniforms.tA.value = run(A, a, false); blendMat.uniforms.tB.value = run(B, b, false);
-      blendMat.uniforms.uMix.value = mix; blendMat.uniforms.uMode.value = mode === 'whip' ? 1 : 0;
+      blendMat.uniforms.uMix.value = mix; blendMat.uniforms.uMode.value = mode === 'rise' ? 2 : mode === 'whip' ? 1 : 0;
       renderer.setRenderTarget(null); renderer.render(quadScene, quadCam);
     },
   };

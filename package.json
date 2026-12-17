@@ -1,6 +1,6 @@
 {
   "name": "cosmind-engine-v3",
-  "version": "3.0.1",
+  "version": "3.1.0",
   "private": true,
   "type": "module",
   "description": "COSMIND engine v3: vertical science shorts in the competitor format (what-if scripts, one-word captions, navy stage, Follow pill, continuous bed). Three.js + DOM overlay, deterministic frame capture.",
