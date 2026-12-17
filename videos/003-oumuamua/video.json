@@ -6,12 +6,13 @@
  "phases": {
   "00-idea": "approved",
   "01-script": "approved",
-  "02-shots": "awaiting-approval",
+  "02-shots": "approved",
   "03-preview": "todo",
   "04-voice": "todo",
   "05-final": "todo",
   "06-publish": "todo",
   "07-retro": "todo"
  },
- "note": "Angle A (conspiracy, then the real answer), with 'Oumuamua named in the hook, per the producer."
+ "note": "Angle A (conspiracy, then the real answer), with 'Oumuamua named in the hook, per the producer.",
+ "plan": "Producer 2026-12-17: make this video with both engines, classic (cosmind-engine) first, then v3 (Phase 03 here waits until the classic version is done)."
 }
