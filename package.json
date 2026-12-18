@@ -6,7 +6,8 @@
   "description": "COSMIND engine v3: vertical science shorts in the competitor format (what-if scripts, one-word captions, navy stage, Follow pill, continuous bed). Three.js + DOM overlay, deterministic frame capture.",
   "scripts": {
     "new": "python3 tools/new_video.py",
-    "build": "node tools/build.mjs"
+    "build": "node tools/build.mjs",
+    "studio": "python3 ui/server.py"
   },
   "dependencies": { "three": "0.186.1" },
   "devDependencies": { "esbuild": "^0.28.2", "@fontsource/poppins": "^5.2.6" }

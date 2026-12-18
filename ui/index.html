@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COSMIND studio</title>
+<link rel="stylesheet" href="/ui/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="rail" aria-label="Videos">
+    <a class="brand" href="#/">COSMIND<span>Studio for engine v3</span></a>
+    <nav id="videoList"></nav>
+    <p class="rail-foot" id="railFoot"></p>
+  </aside>
+  <main id="main" tabindex="-1"></main>
+</div>
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" type="button" aria-label="Close picture">Close</button>
+  <img alt="">
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/ui/app.js" type="module"></script>
+</body>
+</html>

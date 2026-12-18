@@ -9,3 +9,9 @@ __pycache__/
 .DS_Store
 videos/*/audio/*.wav
 videos/*/voice/*.wav
+
+# Producer 2026-12-18: never push videos to GitHub (too heavy). Videos stay on this computer.
+*.mp4
+*.mov
+*.webm
+*.mkv
