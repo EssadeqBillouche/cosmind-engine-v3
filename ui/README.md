@@ -13,3 +13,7 @@ all media and documents, and your feedback history.
 - The page refreshes itself every 5 s, so new previews and phase changes appear on their own.
 - The server listens on 127.0.0.1 only and serves files from `videos/` and `assets/fonts/` only. Standard library
   Python, no install.
+- **New video** runs `tools/new_video.py` and puts the title and your ideas in the inbox (action `create`). Claude
+  starts Phase 00 from that message.
+- **Move to trash** moves the folder to `trash/` (git-ignored) and **Restore** moves it back. Nothing is deleted, and a
+  trashed video keeps its number. It is refused while that video is rendering. `ui/manage.*` is the same in both repos.

@@ -1,4 +1,5 @@
 // COSMIND studio (engine v3). Vanilla JS, no build step. Talks to ui/server.py.
+import { initManage, askTrash, renderTrash, onTrashPage } from '/ui/manage.js';
 const PHASE_INFO = {
   '00-idea': ['Idea', 'The topic and the angle of the video.'],
   '01-script': ['Script', 'The narration, with the science check. Read it under Docs.'],
@@ -67,12 +68,14 @@ function railStatus(v) {
   return [done === Object.keys(v.phases).length ? 'Done' : `${done} of ${Object.keys(v.phases).length} phases approved`, ''];
 }
 function renderRail() {
+  $('#trashLink').toggleAttribute('aria-current', onTrashPage());
   $('#videoList').innerHTML = LIST.map(v => { const [s, c] = railStatus(v);
     return `<a class="vlink" href="#/video/${encodeURIComponent(v.id)}" ${STATE.vid === v.id ? 'aria-current="page"' : ''}><b>${esc(v.title)}</b><small class="${c}">${esc(s)}</small></a>`; }).join('');
   const w = LIST.filter(v => v.waiting.length).length;
   $('#railFoot').textContent = w ? `${w} video${w > 1 ? 's' : ''} need${w > 1 ? '' : 's'} you` : 'Nothing is waiting for you';
 }
 function renderHome() {
+  if (onTrashPage()) return renderTrash();
   const w = LIST.filter(v => v.waiting.length);
   $('#main').innerHTML = `<section class="home">
     <h1>${w.length ? `${w.length === 1 ? 'One video is' : `${w.length} videos are`} waiting for you` : 'Nothing is waiting for you'}</h1>
@@ -110,7 +113,7 @@ function gateHTML(ph) {
       ${st === 'awaiting-approval' ? `<button class="btn" id="approve" type="button">Approve ${esc(name.toLowerCase())}</button>` : ''}
       <button class="btn ${st === 'awaiting-approval' ? 'ghost' : ''}" id="sendNote" type="button">Send note</button>
     </div>
-    ${sent.length ? `<ul class="sent">${sent.map(e => `<li class="${e.status === 'new' ? 'new' : ''}"><b>${e.action === 'approve' ? 'Approved' : 'Note'}</b> “${esc(e.text)}”, ${esc(e.ts)}. ${e.status === 'new' ? 'Waiting for Claude to pick it up.' : `Claude picked it up${e.reply ? `: ${esc(e.reply)}` : '.'}`}</li>`).join('')}</ul>` : ''}
+    ${sent.length ? `<ul class="sent">${sent.map(e => `<li class="${e.status === 'new' ? 'new' : ''}"><b>${e.action === 'approve' ? 'Approved' : e.action === 'create' ? 'Created' : 'Note'}</b> “${esc(e.text)}”, ${esc(e.ts)}. ${e.status === 'new' ? 'Waiting for Claude to pick it up.' : `Claude picked it up${e.reply ? `: ${esc(e.reply)}` : '.'}`}</li>`).join('')}</ul>` : ''}
   </section>`;
 }
 function mediaHTML() {
@@ -159,7 +162,7 @@ function renderVideo() {
   const media = CUR.files.find(f => f.path === STATE.media) || pickMedia(CUR.files, STATE.phase); STATE.media = media && media.path;
   const created = v.created ? `started ${v.created}` : '';
   $('#main').innerHTML = `
-    <h1 class="title">${esc(v.title || CUR.id)}</h1><p class="sub">${esc(CUR.id)}${created ? `, ${created}` : ''}, engine ${esc(v.engine || '')}</p>
+    <div class="title-row"><h1 class="title">${esc(v.title || CUR.id)}</h1><button class="btn quiet" id="toTrash" type="button">Move to trash</button></div><p class="sub">${esc(CUR.id)}${created ? `, ${created}` : ''}, engine ${esc(v.engine || '')}</p>
     <ol class="phases" aria-label="Phases">${order.map(p => `<li class="${v.phases[p]} ${p === STATE.phase ? 'sel' : ''}"><button type="button" data-ph="${p}" title="${esc(STATUS_WORD[v.phases[p]] || v.phases[p])}"><span class="n">${phaseNum(p)}</span>${esc(phaseName(p))}</button></li>`).join('')}</ol>
     <div class="grid">
       <figure class="phone" id="phone">${phoneHTML(CUR.id, media)}</figure>
@@ -171,7 +174,7 @@ function renderVideo() {
     </div>`;
   document.querySelectorAll('.phases [data-ph]').forEach(b => b.onclick = () => { STATE.phase = b.dataset.ph; STATE.media = null; renderVideo(); });
   document.querySelectorAll('.tabs [data-tab]').forEach(b => b.onclick = () => { STATE.tab = b.dataset.tab; renderTab(); });
-  wireGate(); renderTab();
+  $('#toTrash').onclick = () => askTrash(CUR.id, v.title || CUR.id); wireGate(); renderTab();
 }
 function wireGate() {
   const send = async (action) => {
@@ -213,5 +216,6 @@ const lb = $('#lightbox'); const closeLb = () => { lb.hidden = true; };
 $('.lb-close', lb).onclick = closeLb; lb.onclick = e => { if (e.target === lb) closeLb(); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
 window.addEventListener('hashchange', route);
+initManage({ toast, reload: async () => { LIST = await api('/api/videos'); SIG = JSON.stringify(LIST); renderRail(); } });
 LIST = await api('/api/videos'); SIG = JSON.stringify(LIST); route();
 setInterval(refresh, 5000);

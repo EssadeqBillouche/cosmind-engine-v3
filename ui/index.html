@@ -5,12 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>COSMIND studio</title>
 <link rel="stylesheet" href="/ui/style.css">
+<link rel="stylesheet" href="/ui/manage.css">
 </head>
 <body>
 <div class="app">
   <aside class="rail" aria-label="Videos">
     <a class="brand" href="#/">COSMIND<span>Studio for engine v3</span></a>
+    <button class="btn new-btn" id="newVideo" type="button">New video</button>
     <nav id="videoList"></nav>
+    <a class="trash-link" id="trashLink" href="#/trash">Trash</a>
     <p class="rail-foot" id="railFoot"></p>
   </aside>
   <main id="main" tabindex="-1"></main>

@@ -15,3 +15,6 @@ videos/*/voice/*.wav
 *.mov
 *.webm
 *.mkv
+
+# Videos moved to the trash in the studio page (restore them there)
+/trash/

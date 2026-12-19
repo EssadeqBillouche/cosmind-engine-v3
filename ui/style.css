@@ -158,3 +158,5 @@ pre.raw { white-space: pre-wrap; font-size: 13px; margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:root { --muted: var(--mist); --ink: var(--white); --surface: var(--stage); --well: var(--abyss); }   /* names manage.css uses */
+.btn.quiet { background: transparent; box-shadow: none; border: 1px solid var(--line); font-weight: 700; }

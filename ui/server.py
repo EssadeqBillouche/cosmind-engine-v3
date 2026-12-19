@@ -11,6 +11,7 @@ assets/fonts/ only.
 """
 import argparse, json, mimetypes, os, re, time, urllib.parse
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
+import manage
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VIDEOS = os.path.join(ROOT, 'videos')
@@ -143,6 +144,7 @@ class H(BaseHTTPRequestHandler):
         if path.startswith('/f/'):
             p = self.under(VIDEOS, path[3:]); return self.send_file(p) if p else self.send_error(403)
         if path == '/api/videos': return self.send_json(videos())
+        if path == '/api/trash': return self.send_json(manage.listing())
         m = re.fullmatch(r'/api/video/([\w.-]+)', path)
         if m:
             vid = m.group(1)
@@ -154,6 +156,7 @@ class H(BaseHTTPRequestHandler):
         self.send_error(404, 'Not found')
 
     def do_POST(self):
+        if manage.handle_post(self, urllib.parse.urlparse(self.path).path): return
         m = re.fullmatch(r'/api/video/([\w.-]+)/inbox', urllib.parse.urlparse(self.path).path)
         if not m: return self.send_error(404)
         vid = m.group(1)
