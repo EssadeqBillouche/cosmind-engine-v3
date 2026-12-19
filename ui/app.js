@@ -1,5 +1,6 @@
 // COSMIND studio (engine v3). Vanilla JS, no build step. Talks to ui/server.py.
 import { initManage, askTrash, renderTrash, onTrashPage } from '/ui/manage.js';
+import { stepNotes } from '/ui/steps.js';
 const PHASE_INFO = {
   '00-idea': ['Idea', 'The topic and the angle of the video.'],
   '01-script': ['Script', 'The narration, with the science check. Read it under Docs.'],
@@ -19,6 +20,13 @@ const phaseNum = p => p.slice(0, 2);
 const ago = t => { const s = Date.now() / 1000 - t; return s < 90 ? 'just now' : s < 5400 ? `${Math.round(s / 60)} min ago` : s < 129600 ? `${Math.round(s / 3600)} h ago` : `${Math.round(s / 86400)} days ago`; };
 const size = b => b > 1e6 ? `${(b / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1e3))} KB`;
 
+// each step shows only its own files and notes, unless "Show all steps" is on
+const WORDS = [[/thumbnail|youtube|publish/i, '06'], [/final|frame review/i, '05'], [/texture|preview/i, '03'], [/script/i, '01'], [/shots/i, '02'], [/topic/i, '00'], [/voice|read /i, '04']];
+const mine = f => STATE.all || f.phase === STATE.phase;
+const tabFiles = t => CUR.files.filter(f => (t === 'docs') === (f.kind === 'doc') && mine(f));
+const notes = () => STATE.all ? CUR.feedback : stepNotes(CUR.feedback, STATE.phase, CUR.phase_order, WORDS);
+const MAIN = /(^|\/)(intake|(01-)?script|storyboard|shots|voice-script|publish-kit|README)\.md$/;   // the document a step opens on
+const openTabs = () => [['media', 'Media'], ['docs', 'Docs'], ['feedback', 'Feedback']].filter(([t]) => t === 'feedback' ? notes() : tabFiles(t).length);
 let LIST = [], CUR = null, STATE = { vid: null, phase: null, tab: 'media', doc: null, media: null };
 
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2600); }
@@ -91,8 +99,7 @@ function defaultPhase(ph, order) {
   return order.find(p => ph[p] === 'awaiting-approval') || order.find(p => ph[p] === 'in-progress') || order.find(p => !ph[p] || ph[p] === 'todo') || order[order.length - 1];
 }
 function pickMedia(files, phase) {
-  const vids = files.filter(f => f.kind === 'video');
-  return vids.find(f => f.phase === phase) || vids[0] || files.find(f => f.kind === 'image' && f.phase === phase) || null;
+  return files.find(f => f.kind === 'video' && (STATE.all || f.phase === phase)) || null;
 }
 function phoneHTML(vid, f) {
   if (!f) return `<div class="screen"><p class="empty">No video yet. The first cut appears here at the preview phase.</p></div><figcaption></figcaption>`;
@@ -117,7 +124,7 @@ function gateHTML(ph) {
   </section>`;
 }
 function mediaHTML() {
-  const files = CUR.files.filter(f => f.kind !== 'doc'); if (!files.length) return '<p class="sub">No media yet.</p>';
+  const files = tabFiles('media'); if (!files.length) return '<p class="sub">No media yet.</p>';
   const order = [STATE.phase, ...CUR.phase_order.filter(p => p !== STATE.phase), null];
   return order.map(p => { const g = files.filter(f => f.phase === p); if (!g.length) return '';
     return `<h3 class="group-h">${p ? `${phaseNum(p)} ${phaseName(p)}` : 'Other files'}</h3><div class="files">${g.map(f => {
@@ -126,9 +133,9 @@ function mediaHTML() {
       return `<button class="file" type="button" data-i="${i}"><span class="thumb">${th}</span><b>${esc(f.path.split('/').pop())}</b><small>${size(f.size)}, ${ago(f.mtime)}</small></button>`; }).join('')}</div>`; }).join('');
 }
 function docsHTML() {
-  const docs = CUR.files.filter(f => f.kind === 'doc' && f.path !== 'inbox.jsonl');
+  const docs = tabFiles('docs');
   const rank = f => (f.phase === STATE.phase ? 0 : f.phase ? 1 : 2);
-  docs.sort((a, b) => rank(a) - rank(b) || a.path.localeCompare(b.path));
+  docs.sort((a, b) => rank(a) - rank(b) || MAIN.test(b.path) - MAIN.test(a.path) || a.path.localeCompare(b.path));
   if (!STATE.doc || !docs.find(d => d.path === STATE.doc)) STATE.doc = (docs[0] || {}).path;
   return `<div class="doclist" role="group" aria-label="Documents">${docs.map(d => `<button type="button" data-doc="${esc(d.path)}" aria-pressed="${d.path === STATE.doc}">${esc(d.path)}</button>`).join('')}</div>
     <div class="doc" id="doc"><p class="sub">Loading…</p></div>`;
@@ -137,17 +144,21 @@ async function loadDoc() {
   const el = $('#doc'); if (!el || !STATE.doc) { if (el) el.innerHTML = '<p class="sub">No documents yet.</p>'; return; }
   const p = STATE.doc, u = fileUrl(CUR.id, p);
   if (p.endsWith('.html')) { el.innerHTML = `<div class="doc-tools"><a class="small-btn" href="${u}" target="_blank" rel="noopener">Open in a new tab</a></div><iframe src="${u}" title="${esc(p)}" style="width:100%;height:75vh;border:0;border-radius:8px;background:#fff"></iframe>`; return; }
-  const text = await (await fetch(u)).text(); if (STATE.doc !== p) return;
+  const text = await (await fetch(u)).text(); if (STATE.doc !== p || !el.isConnected) return;
   const body = p.endsWith('.md') ? `<div class="md">${md(text)}</div>` : `<pre class="raw">${esc(p.endsWith('.json') ? JSON.stringify(JSON.parse(text), null, 1) : text)}</pre>`;
   el.innerHTML = `<div class="doc-tools"><button class="small-btn" type="button" id="copyDoc">Copy all</button></div>${body}`;
   $('#copyDoc').onclick = () => copy(text, 'Document copied'); wireCopies(el);
 }
 function feedbackHTML() {
-  return `<div class="doc"><div class="md feedback">${md(CUR.feedback || 'No notes yet.')}</div></div>`;
+  return `<div class="doc"><div class="md feedback">${md(notes())}</div></div>`;
 }
 function renderTab() {
-  const box = $('#tabBody'); if (!box) return;
-  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === STATE.tab));
+  const box = $('#tabBody'), T = openTabs(); if (!box) return;
+  if (!T.some(([t]) => t === STATE.tab)) STATE.tab = T[0] ? T[0][0] : 'media';
+  $('#tabs').innerHTML = T.map(([k, t]) => `<button type="button" data-tab="${k}" aria-pressed="${k === STATE.tab}">${t}</button>`).join('') + `<button type="button" class="all" id="allBtn" aria-pressed="${!!STATE.all}">${STATE.all ? 'Show only this step' : 'Show all steps'}</button>`;
+  document.querySelectorAll('.tabs [data-tab]').forEach(b => b.onclick = () => { STATE.tab = b.dataset.tab; renderTab(); $(`[data-tab="${STATE.tab}"]`)?.focus(); });
+  $('#allBtn').onclick = () => { STATE.all = !STATE.all; STATE.doc = null; STATE.media = null; const note = $('#note').value; renderVideo(); $('#note').value = note; $('#allBtn').focus(); };
+  if (!T.length) { box.innerHTML = '<p class="sub">Nothing in this step yet. Its files and your notes will show up here.</p>'; return; }
   box.innerHTML = STATE.tab === 'media' ? mediaHTML() : STATE.tab === 'docs' ? docsHTML() : feedbackHTML();
   if (STATE.tab === 'docs') { loadDoc(); box.querySelectorAll('[data-doc]').forEach(b => b.onclick = () => { STATE.doc = b.dataset.doc; renderTab(); }); }
   box.querySelectorAll('.file').forEach(b => b.onclick = () => openFile(CUR.files[+b.dataset.i]));
@@ -159,21 +170,20 @@ function openFile(f) {
 function renderVideo() {
   const v = CUR.video, order = CUR.phase_order.filter(p => p in v.phases);
   if (!STATE.phase || !(STATE.phase in v.phases)) STATE.phase = defaultPhase(v.phases, order);
-  const media = CUR.files.find(f => f.path === STATE.media) || pickMedia(CUR.files, STATE.phase); STATE.media = media && media.path;
+  const media = CUR.files.find(f => f.path === STATE.media && mine(f)) || pickMedia(CUR.files, STATE.phase); STATE.media = media && media.path;
   const created = v.created ? `started ${v.created}` : '';
   $('#main').innerHTML = `
     <div class="title-row"><h1 class="title">${esc(v.title || CUR.id)}</h1><button class="btn quiet" id="toTrash" type="button">Move to trash</button></div><p class="sub">${esc(CUR.id)}${created ? `, ${created}` : ''}, engine ${esc(v.engine || '')}</p>
     <ol class="phases" aria-label="Phases">${order.map(p => `<li class="${v.phases[p]} ${p === STATE.phase ? 'sel' : ''}"><button type="button" data-ph="${p}" title="${esc(STATUS_WORD[v.phases[p]] || v.phases[p])}"><span class="n">${phaseNum(p)}</span>${esc(phaseName(p))}</button></li>`).join('')}</ol>
-    <div class="grid">
-      <figure class="phone" id="phone">${phoneHTML(CUR.id, media)}</figure>
+    <div class="grid ${media ? '' : 'solo'}">
+      <figure class="phone" id="phone">${media ? phoneHTML(CUR.id, media) : ''}</figure>
       <div>
         <div id="gate">${gateHTML(STATE.phase)}</div>
-        <div class="tabs" role="tablist"><button role="tab" data-tab="media" type="button">Media</button><button role="tab" data-tab="docs" type="button">Docs</button><button role="tab" data-tab="feedback" type="button">Feedback</button></div>
+        <div class="tabs" id="tabs" role="group" aria-label="Show"></div>
         <div id="tabBody"></div>
       </div>
     </div>`;
-  document.querySelectorAll('.phases [data-ph]').forEach(b => b.onclick = () => { STATE.phase = b.dataset.ph; STATE.media = null; renderVideo(); });
-  document.querySelectorAll('.tabs [data-tab]').forEach(b => b.onclick = () => { STATE.tab = b.dataset.tab; renderTab(); });
+  document.querySelectorAll('.phases [data-ph]').forEach(b => b.onclick = () => { STATE.phase = b.dataset.ph; STATE.media = null; STATE.doc = null; STATE.all = false; STATE.tab = 'media'; renderVideo(); $(`[data-ph="${STATE.phase}"]`).focus(); });
   $('#toTrash').onclick = () => askTrash(CUR.id, v.title || CUR.id); wireGate(); renderTab();
 }
 function wireGate() {

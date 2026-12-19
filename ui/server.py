@@ -32,7 +32,7 @@ def phase_of(vid, rel):
     r = rel.lower()
     rules = [
         (r'^phases/00', '00-idea'), (r'^phases/01', '01-script'), (r'^phases/02', '02-shots'),
-        (r'^phases/06|thumb', '06-publish'), (r'retro', '07-retro'),
+        (r'^video\.js$', '02-shots'), (r'^phases/06|thumb', '06-publish'), (r'retro', '07-retro'),
         (r'final|frame-review', '05-final'), (rf'^out/{re.escape(vid.lower())}\.mp4$', '05-final'),
         (r'^voice/|^aligned\.json$|^audio/.*\.mp3$', '04-voice'),
         (r'preview|^out/stills/|^qa/parity', '03-preview'),

@@ -89,7 +89,7 @@ main { padding: 30px 40px 60px; min-width: 0; outline: none; }
 /* tabs */
 .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
 .tabs button { all: unset; cursor: pointer; padding: 10px 14px; font: 700 14.5px/1 var(--display); color: var(--mist); border-bottom: 3px solid transparent; margin-bottom: -1px; }
-.tabs button[aria-selected="true"] { color: var(--white); border-color: var(--chip); }
+.tabs [data-tab][aria-pressed="true"] { color: var(--white); border-color: var(--chip); }
 .tabs button:focus-visible { outline: 3px solid var(--signal); }
 
 .files { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
@@ -160,3 +160,6 @@ pre.raw { white-space: pre-wrap; font-size: 13px; margin: 0; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 :root { --muted: var(--mist); --ink: var(--white); --surface: var(--stage); --well: var(--abyss); }   /* names manage.css uses */
 .btn.quiet { background: transparent; box-shadow: none; border: 1px solid var(--line); font-weight: 700; }
+.grid.solo { grid-template-columns: minmax(0, 1fr); max-width: 1080px; } .grid.solo .phone { display: none; }   /* a step with no video */
+.tabs { overflow-x: auto; } .tabs .all { margin-left: auto; font: 400 14px/1 var(--body); white-space: nowrap; }
+@media (max-width: 980px) { .app, .grid, .grid.solo { grid-template-columns: minmax(0, 1fr); } }
